@@ -2,6 +2,12 @@
 
 AudioSwitch is an Android TV app for TCL TVs. When any Bluetooth audio device connects (headphones, earbuds, speakers or a Bluetooth soundbar), it switches the TV's sound output to Bluetooth. When the last one disconnects, it switches back to whatever output was in use before, such as TV speakers or an HDMI ARC soundbar.
 
+## Screenshots
+
+| Bluetooth device connected | Device disconnected, previous output restored |
+|---|---|
+| ![AudioSwitch after Powerbeats Pro connected: TV audio output is Bluetooth](docs/screenshots/connected.png) | ![AudioSwitch after the device disconnected: TV audio output restored to Auto](docs/screenshots/restored.png) |
+
 ## Compatibility
 
 - **Bluetooth devices:** any paired device that connects to the TV for media audio (A2DP). Nothing is specific to a brand or model.
