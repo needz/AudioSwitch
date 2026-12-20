@@ -1,0 +1,55 @@
+plugins {
+    id 'com.android.application'
+}
+
+def keyDir = rootProject.file('../.AudioSwitch-signing')
+def keyFile = new File(keyDir, 'beam.p12')
+def passFile = new File(keyDir, 'password')
+def canSign = keyFile.isFile() && passFile.isFile()
+
+android {
+    namespace = 'local.audioswitch'
+    compileSdk = 35
+
+    defaultConfig {
+        applicationId = 'local.audioswitch'
+        minSdk = 31
+        targetSdk = 34
+        versionCode = 11
+        versionName = '1.5.0'
+    }
+
+    signingConfigs {
+        if (canSign) {
+            create('tv') {
+                storeFile = keyFile
+                storePassword = passFile.text.trim()
+                keyAlias = 'beam'
+                keyPassword = storePassword
+            }
+        }
+    }
+    buildTypes {
+        release {
+            if (canSign) signingConfig = signingConfigs.tv
+        }
+        debug {
+            // Keep development builds separate from the installed TV app.
+            applicationIdSuffix = '.debug'
+        }
+    }
+}
+
+tasks.register('compilePolicyTest', JavaCompile) {
+    source = files('src/main/java/local/audioswitch/Policy.java', '../tests/PolicyTest.java')
+    classpath = files()
+    destinationDirectory = layout.buildDirectory.dir('policy-tests')
+    options.release = 8
+}
+tasks.register('policyTest', JavaExec) {
+    dependsOn 'compilePolicyTest'
+    classpath = files(layout.buildDirectory.dir('policy-tests'))
+    mainClass = 'local.audioswitch.PolicyTest'
+    enableAssertions = true
+}
+tasks.named('check') { dependsOn 'policyTest' }
